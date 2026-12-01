@@ -87,20 +87,48 @@ https://github.com/vineel-pisigma/documetations/blob/main/26-nov-26/documentatio
 
 ---
 
-# 7. Ongoing Work – Smishing Detection Model Analysis
+# 7. Model Evaluation and Label Conflict Resolution
 
-### Current Focus
+Work Completed
 
-- Studying the complete smishing detection pipeline.
-- Analysing the model architecture and understanding the role of individual models.
-- Exploring text processing, URL analysis, feature extraction, and classification workflows.
-- Working towards a structured model evaluation process.
-- Identifying opportunities to improve detection accuracy and system reliability.
+Evaluated the detection model using previously created datasets.
 
----
+Tested the model with sample datasets to verify its classification behaviour.
 
-# Conclusion
+Identified inconsistent label assignments in the evaluation code and corrected them.
 
-The work completed so far covers dataset preparation, application analysis, AI integration research, dependency updates, parsing improvements, and OCR workflow enhancements.
+Standardized the binary classification mapping used for evaluation:
 
-The current focus is on understanding and evaluating the smishing detection pipeline to improve its reliability and effectiveness.
+Phishing: 1
+
+Legitimate: 0
+
+Spam: 0 (mapped to the legitimate class because the dataset did not provide a separate spam label).
+
+Evaluation Repository:
+https://github.com/vineel-pisigma/model_evalution
+
+# 8. Cache Investigation and Database Cleanup
+
+Issue Identified
+
+After correcting the label conflicts in the code, the evaluation results remained unchanged.
+
+Further investigation revealed that previously generated results were being returned from cache instead of reflecting the updated implementation.
+
+Work Completed
+
+Identified stale cached results as the reason for the unchanged output.
+
+Cleaned the relevant database records and cache data.
+
+Re-ran the evaluation to verify the updated results.
+
+Confirmed that the corrected results were being reflected after the cleanup.
+
+Commit:
+https://github.com/pisigma-dev/Smishing-Detector/commit/d3efe2284ea88b9f1c7783e1851a3dc77dfc72aa
+
+
+
+
